@@ -1,0 +1,364 @@
+/* =====================================================
+   GOOGLE FONT
+===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =====================================================
+   MULTI COLOR THEME
+===================================================== */
+:root {
+  --blue: #0ea5e9;
+  --purple: #8b5cf6;
+  --pink: #ec4899;
+  --cyan: #22d3ee;
+  --green: #22c55e;
+  --dark: #020617;
+  --light: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --text-light: #475569;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   BODY (MOVING GRADIENT)
+===================================================== */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(
+    120deg,
+    #e0f2fe,
+    #ede9fe,
+    #fdf2f8,
+    #ecfeff
+  );
+  background-size: 600% 600%;
+  animation: gradientFlow 20s ease infinite;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* =====================================================
+   NAVBAR (SLIDE + GLOW)
+===================================================== */
+.navbar {
+  background: linear-gradient(90deg, var(--dark), #1e293b);
+  padding: 18px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: navbarDrop 1.2s ease;
+}
+
+.nav-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--blue), var(--purple), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowPulse 4s infinite;
+}
+
+.nav-links a {
+  color: #e5e7eb;
+  margin-left: 22px;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  animation: subtleFloat 6s ease-in-out infinite;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  left: 0;
+  bottom: -6px;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* =====================================================
+   SECTIONS (LEFT–RIGHT MOTION)
+===================================================== */
+.section {
+  padding: 90px 10%;
+  animation: fadeMove 1.2s ease forwards;
+}
+
+.section h2 {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 35px;
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--purple),
+    var(--pink)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textWave 6s linear infinite;
+}
+
+/* =====================================================
+   CONTENT CARDS (FLOATING)
+===================================================== */
+.section p,
+.list,
+.project,
+form {
+  background: var(--card);
+  padding: 36px;
+  margin: 30px auto;
+  max-width: 980px;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+  animation: cardFloat 7s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.section p:hover,
+.list:hover,
+.project:hover,
+form:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 55px 100px rgba(139,92,246,0.35);
+}
+
+/* =====================================================
+   LIST STYLE (PULSE ICONS)
+===================================================== */
+.list {
+  list-style: none;
+}
+
+.list li {
+  margin-bottom: 14px;
+  padding-left: 28px;
+  position: relative;
+  color: var(--text-light);
+}
+
+.list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  animation: iconPulse 2s infinite;
+}
+
+/* =====================================================
+   SKILLS (ORBIT FLOAT)
+===================================================== */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.skills div {
+  background: linear-gradient(
+    135deg,
+    var(--blue),
+    var(--purple),
+    var(--pink)
+  );
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  animation: orbit 5s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills div:hover {
+  transform: scale(1.15);
+  box-shadow: 0 25px 55px rgba(236,72,153,0.6);
+}
+
+/* =====================================================
+   PROJECT TITLES (SLIDE LOOP)
+===================================================== */
+.project h3 {
+  font-size: 22px;
+  margin-bottom: 14px;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: titleSlide 5s ease-in-out infinite;
+}
+
+.project-points {
+  padding-left: 20px;
+}
+
+.project-points li {
+  margin-bottom: 10px;
+  color: var(--text-light);
+}
+
+/* =====================================================
+   CONTACT FORM (BREATHING EFFECT)
+===================================================== */
+form input,
+form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 14px rgba(14,165,233,0.5);
+}
+
+form button {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(
+    135deg,
+    var(--green),
+    var(--blue),
+    var(--purple)
+  );
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  animation: breathe 3s infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+form button:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 65px rgba(34,197,94,0.6);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+  background: linear-gradient(90deg, var(--dark), #020617);
+  color: #e5e7eb;
+  text-align: center;
+  padding: 28px;
+  margin-top: 110px;
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes navbarDrop {
+  from { opacity: 0; transform: translateY(-40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 8px #38bdf8; }
+  50% { text-shadow: 0 0 20px #8b5cf6; }
+  100% { text-shadow: 0 0 8px #38bdf8; }
+}
+
+@keyframes subtleFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes fadeMove {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cardFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes iconPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+@keyframes orbit {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes titleSlide {
+  0% { letter-spacing: 0; }
+  50% { letter-spacing: 1.5px; }
+  100% { letter-spacing: 0; }
+}
+
+@keyframes breathe {
+  0% { box-shadow: 0 0 0 rgba(34,197,94,0.6); }
+  50% { box-shadow: 0 0 30px rgba(34,197,94,0.9); }
+  100% { box-shadow: 0 0 0 rgba(34,197,94,0.6); }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    margin-top: 12px;
+  }
+
+  .section {
+    padding: 70px 8%;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+}
